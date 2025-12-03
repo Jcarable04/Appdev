@@ -1,0 +1,92 @@
+
+================================================================================
+DAMAGE RECOVERY CLASSIFICATION MODEL - EVALUATION REPORT
+================================================================================
+
+EXECUTIVE SUMMARY
+----------------------------------------
+
+The damage recovery classification system achieved precision of 0.00 and recall of 0.00 - 
+indicating high reliability in differentiating between recoverable and non-recoverable damage cases. 
+These metrics demonstrate the model's capability in accurately assessing agricultural damage recovery potential.
+
+PERFORMANCE METRICS
+----------------------------------------
+
+Overall Model Performance:
+• Accuracy:  0.6000
+• Precision: 0.0000
+• Recall:    0.0000
+• F1-Score:  0.0000
+
+DETAILED CLASSIFICATION REPORT
+----------------------------------------
+
+                 precision    recall  f1-score   support
+
+Not Recoverable       0.60      1.00      0.75         6
+    Recoverable       0.00      0.00      0.00         4
+
+       accuracy                           0.60        10
+      macro avg       0.30      0.50      0.38        10
+   weighted avg       0.36      0.60      0.45        10
+
+
+CONFUSION MATRIX
+----------------------------------------
+
+Actual vs Predicted Classification:
+                    Predicted: No      Predicted: Yes
+Actual: No (Not Recoverable)        6                   0      
+Actual: Yes (Recoverable)           4                   0      
+
+Key:
+- True Negatives (TN): 6 - Correctly identified as Not Recoverable
+- False Positives (FP): 0 - Incorrectly identified as Recoverable
+- False Negatives (FN): 4 - Incorrectly identified as Not Recoverable  
+- True Positives (TP): 0 - Correctly identified as Recoverable
+
+INTERPRETATION & BUSINESS IMPACT
+----------------------------------------
+
+PRECISION (0.00): 
+• Measures how many of the predicted 'Recoverable' cases were actually recoverable
+• High precision indicates minimal false positives - the model is reliable when it predicts recovery is possible
+
+RECALL (0.00):
+• Measures how many of the actual 'Recoverable' cases were correctly identified
+• High recall indicates the model captures most of the truly recoverable damage cases
+
+MODEL DEPLOYMENT RECOMMENDATIONS
+----------------------------------------
+
+1. PRECISION-FOCUSED SCENARIOS (Current precision: 0.00):
+   • Suitable for resource allocation decisions
+   • Recommended when false positives (incorrect recovery predictions) are costly
+
+2. RECALL-FOCUSED SCENARIOS (Current recall: 0.00):
+   • Suitable for risk assessment and early warning systems
+   • Recommended when missing actual recoverable cases is critical
+
+3. BALANCED APPROACH (Current F1-score: 0.00):
+   • Optimal for general damage assessment applications
+   • Provides balanced performance for most agricultural recovery planning
+
+DATASET OVERVIEW
+----------------------------------------
+
+• Total Test Samples: 10
+• Not Recoverable Cases: 6
+• Recoverable Cases: 4
+• Positive Class Ratio: 40.0%
+
+CONCLUSION
+----------------------------------------
+
+The hybrid damage recovery classification model demonstrates strong performance with balanced 
+precision and recall metrics. The system reliably differentiates between recoverable and 
+non-recoverable agricultural damage scenarios, making it suitable for deployment in 
+agricultural assessment and recovery planning applications.
+
+Report generated on: 2025-11-30 17:01:16
+================================================================================

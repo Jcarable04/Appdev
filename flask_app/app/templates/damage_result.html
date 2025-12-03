@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Damage Prediction Result</h2>
+
+<div class="card">
+    <div class="card-body">
+
+        <h4>Damage Image</h4>
+        <img src="{{ image }}" class="img-fluid mb-3" style="max-width:400px">
+
+        <p><strong>Calamity Type:</strong> {{ result.calamity_type }}</p>
+
+        <p><strong>Damage Type:</strong> {{ result.damage_type }}</p>
+
+        <p><strong>Damage Level:</strong> {{ result.damage_level }}</p>
+
+        <p><strong>Recoverable:</strong>
+            {% if result.recoverable %}
+                Yes
+            {% else %}
+                No
+            {% endif %}
+        </p>
+
+        <p><strong>Confidence:</strong> {{ result.confidence }}</p>
+
+        <h4>Advice:</h4>
+        <ul>
+            {% for item in result.advice %}
+            <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+
+        {% if result.recommended_crops %}
+        <h4>Recommended Crops:</h4>
+        <ul>
+            {% for crop in result.recommended_crops %}
+            <li>{{ crop }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+
+    </div>
+</div>
+
+{% endblock %}

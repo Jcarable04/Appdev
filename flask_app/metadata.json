@@ -1,0 +1,20 @@
+{
+    "recoverable/flattened/damaged_001.jpg": {
+        "rainfall_mm": 50,
+        "soil_moisture": 30,
+        "temperature_c": 28,
+        "wind_speed": 5
+    },
+    "recoverable/shallow_flooding/damaged_002.jpg": {
+        "rainfall_mm": 120,
+        "soil_moisture": 60,
+        "temperature_c": 26,
+        "wind_speed": 10
+    },
+    "not_recoverable/dry/damaged_001.jpg": {
+        "rainfall_mm": 0,
+        "soil_moisture": 5,
+        "temperature_c": 38,
+        "wind_speed": 3
+    }
+}

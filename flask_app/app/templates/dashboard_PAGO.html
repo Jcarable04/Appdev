@@ -1,0 +1,617 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+/* --- VARIABLES --- */
+:root {
+    --primary: #2563eb;
+    --primary-light: #3b82f6;
+    --primary-dark: #1d4ed8;
+    --secondary: #64748b;
+    --accent: #06b6d4;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --error: #ef4444;
+    --light: #f8fafc;
+    --dark: #0f172a;
+    --card-radius: 12px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --shadow: 0 4px 20px rgba(0,0,0,0.08);
+    --shadow-hover: 0 8px 30px rgba(0,0,0,0.12);
+    --gradient: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+}
+
+/* --- GENERAL --- */
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    min-height: 100vh;
+    color: var(--dark);
+}
+
+/* --- LAYOUT --- */
+.dashboard-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* --- HEADER --- */
+.dashboard-header {
+    margin-bottom: 40px;
+}
+
+.dashboard-header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+}
+
+.dashboard-header p {
+    color: var(--secondary);
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+/* --- STATS CARDS --- */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: white;
+    padding: 25px;
+    border-radius: var(--card-radius);
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--primary);
+    transition: var(--transition);
+    text-align: center;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+.stat-label {
+    color: var(--secondary);
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* --- MAIN CARD --- */
+.main-card {
+    background: white;
+    border-radius: var(--card-radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    margin-bottom: 30px;
+    transition: var(--transition);
+}
+
+.main-card:hover {
+    box-shadow: var(--shadow-hover);
+}
+
+.card-header {
+    background: var(--gradient);
+    color: white;
+    padding: 25px 30px;
+    font-size: 1.3rem;
+    font-weight: 600;
+    display: flex;
+    justify-content: between;
+    align-items: center;
+}
+
+.card-header-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* --- TABLE STYLES --- */
+.table-container {
+    overflow-x: auto;
+    padding: 20px;
+}
+
+.reports-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.reports-table th {
+    background: #f8fafc;
+    padding: 16px 20px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--dark);
+    border-bottom: 2px solid #e2e8f0;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    position: sticky;
+    top: 0;
+}
+
+.reports-table td {
+    padding: 20px;
+    border-bottom: 1px solid #f1f5f9;
+    color: var(--secondary);
+    vertical-align: top;
+}
+
+.reports-table tr {
+    transition: var(--transition);
+}
+
+.reports-table tr:hover {
+    background: #f8fafc;
+    transform: scale(1.01);
+}
+
+.reports-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* --- STATUS BADGES --- */
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.badge-success {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+}
+
+.badge-danger {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+.badge-warning {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fde68a;
+}
+
+.badge-info {
+    background: #dbeafe;
+    color: var(--primary-dark);
+    border: 1px solid #bfdbfe;
+}
+
+/* --- DAMAGE LEVEL STYLES --- */
+.damage-level {
+    font-weight: 600;
+}
+
+.damage-mild {
+    color: #10b981;
+}
+
+.damage-moderate {
+    color: #f59e0b;
+}
+
+.damage-severe {
+    color: #ef4444;
+}
+
+/* --- IMAGE STYLES --- */
+.damage-image {
+    width: 120px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 2px solid #e2e8f0;
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.damage-image:hover {
+    transform: scale(1.8);
+    z-index: 10;
+    position: relative;
+    border-color: var(--primary);
+    box-shadow: var(--shadow-hover);
+}
+
+/* --- ADVICE LIST --- */
+.advice-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-width: 300px;
+}
+
+.advice-item {
+    padding: 8px 0;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.advice-item:last-child {
+    border-bottom: none;
+}
+
+.advice-item::before {
+    content: '💡';
+    font-size: 0.8rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+/* --- EMPTY STATE --- */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--secondary);
+}
+
+.empty-icon {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    opacity: 0.5;
+}
+
+.empty-state h3 {
+    margin-bottom: 10px;
+    color: var(--dark);
+}
+
+.empty-state p {
+    font-size: 1.1rem;
+}
+
+/* --- FILTER CONTROLS --- */
+.filter-controls {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.filter-select {
+    padding: 10px 16px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    background: white;
+    font-size: 0.9rem;
+    transition: var(--transition);
+}
+
+.filter-select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* --- ACTION BUTTONS --- */
+.action-buttons {
+    display: flex;
+    gap: 10px;
+    margin-left: auto;
+}
+
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: var(--transition);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-outline {
+    background: transparent;
+    color: white;
+    border: 2px solid rgba(255,255,255,0.3);
+}
+
+.btn-outline:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: rgba(255,255,255,0.5);
+}
+
+/* --- ANIMATIONS --- */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.stat-card {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.main-card {
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.reports-table tr {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 1024px) {
+    .dashboard-container {
+        padding: 15px;
+    }
+    
+    .reports-table {
+        font-size: 0.9rem;
+    }
+    
+    .reports-table th,
+    .reports-table td {
+        padding: 12px 8px;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-header h1 {
+        font-size: 2rem;
+    }
+    
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .filter-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .action-buttons {
+        margin-left: 0;
+        justify-content: center;
+    }
+    
+    .damage-image:hover {
+        transform: scale(1.2);
+    }
+    
+    .advice-list {
+        max-width: 200px;
+    }
+}
+
+/* --- SCROLLBAR --- */
+.table-container::-webkit-scrollbar {
+    height: 8px;
+}
+
+.table-container::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 4px;
+}
+
+.table-container::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+}
+
+.table-container::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+</style>
+
+<div class="dashboard-container">
+    <!-- Header -->
+    <div class="dashboard-header">
+        <h1>PAGO Damage Reports</h1>
+        <p>Comprehensive overview of all damage reports from Municipal Agriculture Offices</p>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-number">{{ reports|length if reports else 0 }}</div>
+            <div class="stat-label">Total Reports</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">
+                {{ reports|selectattr('recoverable')|list|length if reports else 0 }}
+            </div>
+            <div class="stat-label">Recoverable Cases</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">
+                {{ reports|rejectattr('recoverable')|list|length if reports else 0 }}
+            </div>
+            <div class="stat-label">Critical Cases</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">
+                {{ reports|selectattr('damage_level', 'equalto', 'Severe')|list|length if reports else 0 }}
+            </div>
+            <div class="stat-label">Severe Damage</div>
+        </div>
+    </div>
+
+    <!-- Main Reports Table -->
+    <div class="main-card">
+        <div class="card-header">
+            <div class="card-header-content">
+                <span>📋 All Damage Reports</span>
+            </div>
+            <div class="action-buttons">
+                <button class="btn btn-outline" onclick="exportReports()">
+                    📊 Export Data
+                </button>
+                <button class="btn btn-outline" onclick="refreshData()">
+                    🔄 Refresh
+                </button>
+            </div>
+        </div>
+
+        {% if reports %}
+        <div class="table-container">
+            <table class="reports-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Farmer</th>
+                        <th>Damage Type</th>
+                        <th>Damage Level</th>
+                        <th>Recoverable</th>
+                        <th>Recovery Advice</th>
+                        <th>Damage Image</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in reports %}
+                    <tr>
+                        <td style="font-weight: 600; color: var(--dark);">{{ loop.index }}</td>
+                        <td style="font-weight: 600; color: var(--dark);">{{ r.farmer_name }}</td>
+                        <td>
+                            <span class="status-badge badge-info">
+                                {{ r.calamity_type | capitalize }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="damage-level 
+                                {% if r.damage_level == 'Mild' %}damage-mild
+                                {% elif r.damage_level == 'Moderate' %}damage-moderate
+                                {% else %}damage-severe{% endif %}">
+                                {{ r.damage_level | capitalize }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="status-badge {% if r.recoverable %}badge-success{% else %}badge-danger{% endif %}">
+                                {% if r.recoverable %}✅ Yes{% else %}❌ No{% endif %}
+                            </span>
+                        </td>
+                        <td>
+                            {% if r.advice %}
+                                <ul class="advice-list">
+                                    {% for a in r.advice %}
+                                        <li class="advice-item">{{ a }}</li>
+                                    {% endfor %}
+                                </ul>
+                            {% else %}
+                                <span style="color: #94a3b8; font-style: italic;">No advice</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if r.image_path %}
+                                <img src="{{ url_for('static', filename=r.image_path) }}" 
+                                     alt="Damage Image" 
+                                     class="damage-image"
+                                     title="Click to enlarge">
+                            {% else %}
+                                <span style="color: #94a3b8; font-style: italic;">No image</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if r.description %}
+                                <div style="max-width: 200px; line-height: 1.4; font-size: 0.9rem;">
+                                    {{ r.description }}
+                                </div>
+                            {% else %}
+                                <span style="color: #94a3b8; font-style: italic;">No description</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">📋</div>
+            <h3>No Damage Reports Yet</h3>
+            <p>Damage reports from MAO will appear here once they start uploading assessments.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+// Simple export functionality
+function exportReports() {
+    alert('Export functionality would be implemented here!\nThis would generate a CSV/PDF report of all damage assessments.');
+}
+
+function refreshData() {
+    window.location.reload();
+}
+
+// Add interactive features
+document.addEventListener('DOMContentLoaded', function() {
+    // Add click handlers for images to open in modal (simplified)
+    const images = document.querySelectorAll('.damage-image');
+    images.forEach(img => {
+        img.addEventListener('click', function() {
+            // In a real implementation, this would open a modal
+            const originalSize = this.style.transform;
+            this.style.transform = originalSize === 'scale(2)' ? 'scale(1)' : 'scale(2)';
+            this.style.zIndex = originalSize === 'scale(2)' ? '1' : '1000';
+        });
+    });
+
+    // Add row highlighting
+    const rows = document.querySelectorAll('.reports-table tbody tr');
+    rows.forEach(row => {
+        row.addEventListener('click', function() {
+            rows.forEach(r => r.style.background = '');
+            this.style.background = '#f0f9ff';
+        });
+    });
+});
+
+// Simple filter functionality
+function filterTable() {
+    // This would be implemented with actual filtering logic
+    alert('Filter functionality would be implemented here!');
+}
+</script>
+
+{% endblock %}

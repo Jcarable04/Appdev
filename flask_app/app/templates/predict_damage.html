@@ -1,0 +1,559 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+/* --- VARIABLES --- */
+:root {
+    --primary: #2563eb;
+    --primary-light: #3b82f6;
+    --primary-dark: #1d4ed8;
+    --secondary: #64748b;
+    --accent: #06b6d4;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --error: #ef4444;
+    --light: #f8fafc;
+    --dark: #0f172a;
+    --card-radius: 16px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --shadow: 0 4px 20px rgba(0,0,0,0.08);
+    --shadow-hover: 0 8px 30px rgba(0,0,0,0.12);
+    --gradient: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+}
+
+/* --- GENERAL --- */
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    min-height: 100vh;
+    color: var(--dark);
+}
+
+/* --- LAYOUT --- */
+.predict-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* --- HEADER --- */
+.predict-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.predict-header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 10px;
+}
+
+.predict-header p {
+    color: var(--secondary);
+    font-size: 1.1rem;
+}
+
+/* --- FORM CARD --- */
+.form-card {
+    background: white;
+    border-radius: var(--card-radius);
+    box-shadow: var(--shadow);
+    padding: 40px;
+    transition: var(--transition);
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.form-card:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-2px);
+}
+
+/* --- FORM STYLES --- */
+.form-group {
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--dark);
+    font-size: 0.95rem;
+}
+
+.form-control {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: var(--transition);
+    background: white;
+    font-family: inherit;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    transform: translateY(-1px);
+}
+
+.form-control:hover {
+    border-color: #cbd5e1;
+}
+
+/* --- SELECT STYLES --- */
+.select-wrapper {
+    position: relative;
+}
+
+.select-wrapper::after {
+    content: '⌄';
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--secondary);
+    font-size: 1.2rem;
+    pointer-events: none;
+}
+
+/* --- TEXTAREA --- */
+textarea.form-control {
+    resize: vertical;
+    min-height: 100px;
+    line-height: 1.5;
+}
+
+/* --- FILE UPLOAD --- */
+.file-upload {
+    position: relative;
+    border: 2px dashed #cbd5e1;
+    border-radius: 10px;
+    padding: 40px 20px;
+    text-align: center;
+    transition: var(--transition);
+    background: #f8fafc;
+}
+
+.file-upload:hover {
+    border-color: var(--primary);
+    background: #f1f5f9;
+}
+
+.file-upload.dragover {
+    border-color: var(--primary);
+    background: rgba(37, 99, 235, 0.05);
+}
+
+.file-input {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.file-label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    color: var(--secondary);
+}
+
+.file-icon {
+    font-size: 2.5rem;
+    opacity: 0.7;
+}
+
+.file-text {
+    font-weight: 500;
+}
+
+.file-hint {
+    font-size: 0.9rem;
+    color: #94a3b8;
+}
+
+/* --- PREVIEW IMAGE --- */
+.image-preview {
+    margin-top: 20px;
+    text-align: center;
+    display: none;
+}
+
+.preview-image {
+    max-width: 300px;
+    max-height: 200px;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    border: 2px solid #e2e8f0;
+}
+
+/* --- BUTTON --- */
+.submit-btn {
+    width: 100%;
+    padding: 16px 32px;
+    background: var(--gradient);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.submit-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+}
+
+.submit-btn:hover::before {
+    left: 100%;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(37, 99, 235, 0.3);
+}
+
+.submit-btn:active {
+    transform: translateY(0);
+}
+
+.submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* --- FORM STEPS INDICATOR --- */
+.form-steps {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 40px;
+    position: relative;
+}
+
+.form-steps::before {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: #e2e8f0;
+    z-index: 1;
+}
+
+.step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+.step-number {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: white;
+    border: 2px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    color: var(--secondary);
+    margin-bottom: 8px;
+    transition: var(--transition);
+}
+
+.step.active .step-number {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+}
+
+.step.completed .step-number {
+    background: var(--success);
+    border-color: var(--success);
+    color: white;
+}
+
+.step-label {
+    font-size: 0.9rem;
+    color: var(--secondary);
+    font-weight: 500;
+}
+
+.step.active .step-label {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+/* --- ANIMATIONS --- */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.form-card {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.form-group {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.form-group:nth-child(1) { animation-delay: 0.1s; }
+.form-group:nth-child(2) { animation-delay: 0.2s; }
+.form-group:nth-child(3) { animation-delay: 0.3s; }
+.form-group:nth-child(4) { animation-delay: 0.4s; }
+.form-group:nth-child(5) { animation-delay: 0.5s; }
+.form-group:nth-child(6) { animation-delay: 0.6s; }
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+    .predict-container {
+        padding: 15px;
+    }
+    
+    .form-card {
+        padding: 25px;
+    }
+    
+    .predict-header h1 {
+        font-size: 2rem;
+    }
+    
+    .form-steps {
+        flex-wrap: wrap;
+        gap: 15px;
+        justify-content: center;
+    }
+    
+    .form-steps::before {
+        display: none;
+    }
+}
+
+/* --- LOADING STATE --- */
+.loading {
+    position: relative;
+    pointer-events: none;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255,255,255,0.8);
+    border-radius: var(--card-radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    color: var(--primary);
+}
+</style>
+
+<div class="predict-container">
+    <div class="predict-header">
+        <h1>Predict Crop Damage</h1>
+        <p>Upload damage images and get AI-powered recommendations</p>
+    </div>
+
+    <!-- Form Steps Indicator -->
+    <div class="form-steps">
+        <div class="step active">
+            <div class="step-number">1</div>
+            <div class="step-label">Farmer Info</div>
+        </div>
+        <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-label">Damage Details</div>
+        </div>
+        <div class="step">
+            <div class="step-number">3</div>
+            <div class="step-label">Upload Image</div>
+        </div>
+        <div class="step">
+            <div class="step-number">4</div>
+            <div class="step-label">Predict</div>
+        </div>
+    </div>
+
+    <form action="{{ url_for('predict_damage') }}" method="POST" enctype="multipart/form-data" class="form-card">
+        <!-- Select Farmer -->
+        <div class="form-group">
+            <label for="farmer_id" class="form-label">Select Farmer</label>
+            <div class="select-wrapper">
+                <select name="farmer_id" class="form-control" required>
+                    <option value="">-- Select Farmer --</option>
+                    {% for farmer in farmers %}
+                        <option value="{{ farmer.id }}">{{ farmer.name }} ({{ farmer.barangay }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+
+        <!-- Damage Type -->
+        <div class="form-group">
+            <label class="form-label">Damage Type</label>
+            <div class="select-wrapper">
+                <select name="damage_type" class="form-control" required>
+                    <option value="">-- Select Damage Type --</option>
+                    <option value="flattened">Flattened</option>
+                    <option value="shallow_flooding">Shallow Flooding</option>
+                    <option value="dry">Dry</option>
+                    <option value="mudslide">Mudslide</option>
+                    <option value="prolonged_flooding">Prolonged Flooding</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Calamity Type -->
+        <div class="form-group">
+            <label class="form-label">Calamity Type</label>
+            <div class="select-wrapper">
+                <select name="calamity_type" class="form-control" required>
+                    <option value="">-- Select Calamity Type --</option>
+                    <option value="typhoon">Typhoon</option>
+                    <option value="flood">Flood</option>
+                    <option value="storm_surge">Storm Surge</option>
+                    <option value="heavy_rain">Heavy Rain</option>
+                    <option value="drought">Drought</option>
+                    <option value="heatwave">Heatwave</option>
+                    <option value="mudslide">Mudslide</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Damage Level -->
+        <div class="form-group">
+            <label class="form-label">Damage Level</label>
+            <div class="select-wrapper">
+                <select name="damage_level" class="form-control" required>
+                    <option value="">-- Select Damage Level --</option>
+                    <option value="Mild">Mild</option>
+                    <option value="Moderate">Moderate</option>
+                    <option value="Severe">Severe</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Description -->
+        <div class="form-group">
+            <label class="form-label">Description</label>
+            <textarea name="description" class="form-control" rows="3" placeholder="Provide additional details about the damage..."></textarea>
+        </div>
+
+        <!-- Image Upload -->
+        <div class="form-group">
+            <label class="form-label">Damage Image</label>
+            <div class="file-upload" id="fileUpload">
+                <input type="file" name="image" class="file-input" id="imageInput" accept="image/*" required>
+                <label for="imageInput" class="file-label">
+                    <div class="file-icon">📷</div>
+                    <div class="file-text">Click to upload or drag and drop</div>
+                    <div class="file-hint">PNG, JPG, JPEG up to 10MB</div>
+                </label>
+            </div>
+            <div class="image-preview" id="imagePreview">
+                <img src="" alt="Preview" class="preview-image">
+            </div>
+        </div>
+
+        <button type="submit" class="submit-btn">
+            Predict Damage
+        </button>
+    </form>
+</div>
+
+<script>
+// Image preview functionality
+const fileInput = document.getElementById('imageInput');
+const fileUpload = document.getElementById('fileUpload');
+const imagePreview = document.getElementById('imagePreview');
+const previewImage = imagePreview.querySelector('.preview-image');
+
+fileInput.addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            previewImage.src = e.target.result;
+            imagePreview.style.display = 'block';
+        }
+        reader.readAsDataURL(file);
+    }
+});
+
+// Drag and drop functionality
+fileUpload.addEventListener('dragover', function(e) {
+    e.preventDefault();
+    fileUpload.classList.add('dragover');
+});
+
+fileUpload.addEventListener('dragleave', function() {
+    fileUpload.classList.remove('dragover');
+});
+
+fileUpload.addEventListener('drop', function(e) {
+    e.preventDefault();
+    fileUpload.classList.remove('dragover');
+    fileInput.files = e.dataTransfer.files;
+    
+    // Trigger change event
+    const event = new Event('change');
+    fileInput.dispatchEvent(event);
+});
+
+// Form steps animation (basic implementation)
+const formGroups = document.querySelectorAll('.form-group');
+const steps = document.querySelectorAll('.step');
+
+// Simple step activation based on scroll (you can enhance this)
+window.addEventListener('scroll', function() {
+    const scrollPosition = window.scrollY;
+    
+    formGroups.forEach((group, index) => {
+        const rect = group.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.8) {
+            steps[index]?.classList.add('active');
+            if (index > 0) {
+                steps[index - 1]?.classList.add('completed');
+            }
+        }
+    });
+});
+</script>
+
+{% endblock %}

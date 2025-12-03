@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Recommended Crop</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h2>Recommended Crop for Damaged Land</h2>
+    <p><strong>Recommended Crop:</strong> {{ recommended_crop }}</p>
+    <p>Farmer: {{ farmer.name }} ({{ farmer.barangay }})</p>
+    <a href="{{ url_for('dashboard_MAO') }}">Back to Dashboard</a>
+</body>
+</html>

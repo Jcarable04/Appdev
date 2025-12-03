@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+/* --- CONTAINER --- */
+.container {
+    max-width: 700px;
+    margin: 40px auto;
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* --- FORM ELEMENTS --- */
+form div {
+    margin-bottom: 15px;
+}
+
+label {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 5px;
+}
+
+select {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+}
+
+/* --- BUTTON --- */
+button {
+    padding: 10px 20px;
+    background-color: #27ae60;
+    color: white;
+    font-weight: bold;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+button:hover {
+    background-color: #1e8449;
+}
+
+/* --- RESULT SECTION --- */
+.result-card {
+    margin-top: 20px;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.result-card h4 {
+    margin-top: 0;
+}
+</style>
+
+<div class="container">
+    <h2>Recommended Crops</h2>
+    <p>The following crops are recommended based on your selected soil type and season.</p>
+
+    <!-- Display Results -->
+    {% if recommended_crops %}
+    <div class="result-card">
+        <p><strong>Soil Type:</strong> {{ soil_type }}</p>
+        <p><strong>Season:</strong> {{ season }}</p>
+        <ul>
+            {% for crop in recommended_crops %}
+                <li>{{ crop }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% else %}
+    <div class="result-card">
+        <p>No crop recommendations found for the selected soil type and season.</p>
+    </div>
+    {% endif %}
+
+    <div style="margin-top: 20px;">
+        <a href="{{ url_for('recommend_crop') }}" class="btn btn-secondary">Back to Form</a>
+    </div>
+</div>
+{% endblock %}
